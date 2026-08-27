@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #100B18; color: #F2EAF2; font-family: 'Jost', system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  a { color: #D8B473; text-decoration: none; }
+  a:hover { color: #FF9CC2; }
+  :focus-visible { outline: 2px solid #A98CFF; outline-offset: 3px; }
+  @keyframes glowPulse { 0%, 100% { opacity: .5; } 50% { opacity: .95; } }
+</style>
+</helmet>
+
+<div style="min-height:100vh;padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px);background:radial-gradient(120% 90% at 20% 0%, rgba(169,140,255,.22), rgba(16,11,24,0) 60%), radial-gradient(100% 80% at 90% 100%, rgba(86,224,196,.16), rgba(16,11,24,0) 55%), #100B18;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:clamp(28px,4vw,44px);">
+      <div>
+        <div style="font-size:10.5px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:#D8B473;margin-bottom:14px;">Device Preview</div>
+        <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,5vw,58px);letter-spacing:.04em;line-height:1.05;color:#FBF6EF;">Aura Nails on mobile</h1>
+        <p style="margin:14px 0 0;max-width:52ch;font-size:15.5px;font-weight:300;line-height:1.7;color:rgba(245,238,244,.66);">The same live page at phone and tablet widths — scroll inside each frame. Nav collapses to a menu, the menu becomes a full-width list, and a sticky call / book bar pins to the bottom.</p>
+      </div>
+      <a href="Aura Nails.dc.html" style="display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;border:1px solid rgba(216,180,115,.5);color:#F3EBE0;font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;transition:background .4s ease,border-color .4s ease,color .4s ease;" style-hover="background:rgba(216,180,115,.16);border-color:#D8B473;color:#FFFDFA;">Open full site
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+      </a>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:flex-start;justify-content:center;">
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:18px;">
+        <div style="position:relative;width:min(100%,392px);">
+          <div style="position:absolute;inset:-26px;border-radius:70px;background:radial-gradient(circle at 50% 30%, rgba(255,156,194,.35), rgba(169,140,255,.18) 45%, rgba(16,11,24,0) 72%);filter:blur(26px);animation:glowPulse 6s ease-in-out infinite;pointer-events:none;"></div>
+          <div style="position:relative;padding:12px;border-radius:54px;background:linear-gradient(160deg,#43354F,#1B1424 42%,#3A2C45);box-shadow:0 40px 90px rgba(6,3,12,.7), inset 0 0 0 1px rgba(216,180,115,.28);">
+            <div style="position:relative;border-radius:42px;overflow:hidden;background:#140E1C;">
+              <div style="position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:26px;border-radius:999px;background:#0B0712;z-index:5;"></div>
+              <iframe title="Aura Nails at 390px" src="Aura Nails.dc.html" style="display:block;width:100%;height:min(760px,78vh);border:0;background:#140E1C;"></iframe>
+            </div>
+          </div>
+        </div>
+        <span style="font-size:11px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,238,244,.5);">Phone · 390 px</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:18px;flex:1 1 420px;min-width:min(100%,320px);">
+        <div style="position:relative;width:100%;padding:14px;border-radius:34px;background:linear-gradient(160deg,#43354F,#1B1424 42%,#3A2C45);box-shadow:0 34px 80px rgba(6,3,12,.6), inset 0 0 0 1px rgba(216,180,115,.24);">
+          <div style="border-radius:22px;overflow:hidden;background:#140E1C;">
+            <iframe title="Aura Nails at tablet width" src="Aura Nails.dc.html" style="display:block;width:100%;height:min(760px,78vh);border:0;background:#140E1C;"></iframe>
+          </div>
+        </div>
+        <span style="font-size:11px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,238,244,.5);">Tablet · fluid width</span>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(34px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;">
+      <div style="padding:22px 24px;border-radius:20px;border:1px solid rgba(216,180,115,.24);background:rgba(248,242,234,.04);">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;letter-spacing:.05em;color:#FBF6EF;margin-bottom:8px;">Collapsing nav</div>
+        <p style="margin:0;font-size:14px;font-weight:300;line-height:1.7;color:rgba(245,238,244,.62);">Under 900 px the links fold into a gold-outlined menu button with a full-width serif list.</p>
+      </div>
+      <div style="padding:22px 24px;border-radius:20px;border:1px solid rgba(216,180,115,.24);background:rgba(248,242,234,.04);">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;letter-spacing:.05em;color:#FBF6EF;margin-bottom:8px;">Single-column menu</div>
+        <p style="margin:0;font-size:14px;font-weight:300;line-height:1.7;color:rgba(245,238,244,.62);">Service cards, reviews and the gallery reflow to one column; prices stay right-aligned.</p>
+      </div>
+      <div style="padding:22px 24px;border-radius:20px;border:1px solid rgba(216,180,115,.24);background:rgba(248,242,234,.04);">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;letter-spacing:.05em;color:#FBF6EF;margin-bottom:8px;">Thumb-ready CTAs</div>
+        <p style="margin:0;font-size:14px;font-weight:300;line-height:1.7;color:rgba(245,238,244,.62);">Sticky bottom bar with a 52 px call button and Book Now, clear of the iOS home indicator.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

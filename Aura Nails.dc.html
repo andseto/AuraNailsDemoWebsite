@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #140E1C; color: #F2EAF2; font-family: 'Jost', system-ui, sans-serif; overflow-x: hidden; }
+  * { box-sizing: border-box; }
+  img { display: block; max-width: 100%; }
+  a { color: #D8B473; text-decoration: none; }
+  a:hover { color: #FF9CC2; }
+  ::selection { background: rgba(169,140,255,.35); }
+  :focus-visible { outline: 2px solid #A98CFF; outline-offset: 3px; }
+  @keyframes auroraA { 0% { transform: translate3d(-12%, -6%, 0) scale(1); } 50% { transform: translate3d(14%, 10%, 0) scale(1.25); } 100% { transform: translate3d(-12%, -6%, 0) scale(1); } }
+  @keyframes auroraB { 0% { transform: translate3d(10%, 8%, 0) scale(1.1) rotate(0deg); } 50% { transform: translate3d(-14%, -10%, 0) scale(1.35) rotate(12deg); } 100% { transform: translate3d(10%, 8%, 0) scale(1.1) rotate(0deg); } }
+  @keyframes auroraC { 0% { transform: translate3d(0, 12%, 0) scale(1.05); opacity: .55; } 50% { transform: translate3d(-10%, -12%, 0) scale(1.3); opacity: .85; } 100% { transform: translate3d(0, 12%, 0) scale(1.05); opacity: .55; } }
+  @keyframes bandDrift { 0% { transform: translateX(-8%) skewY(-6deg); } 50% { transform: translateX(8%) skewY(-3deg); } 100% { transform: translateX(-8%) skewY(-6deg); } }
+  @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+  @keyframes floatSoft { 0% { transform: translateY(0); } 50% { transform: translateY(-14px); } 100% { transform: translateY(0); } }
+  @keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    [data-aurora], [data-float], [data-shimmer], [data-twinkle] { animation: none !important; }
+  }
+</style>
+</helmet>
+
+<div style="position:relative;width:100%;background:#140E1C;font-family:'Jost',sans-serif;">
+
+  <div style="position:fixed;top:0;left:0;right:0;height:2px;z-index:120;background:transparent;">
+    <div style="height:2px;width:{{ scrollPct }};background:linear-gradient(90deg,#FF9CC2,#A98CFF 50%,#56E0C4);box-shadow:0 0 12px rgba(169,140,255,.6);"></div>
+  </div>
+
+  <nav style="position:fixed;top:2px;left:0;right:0;z-index:110;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(18,12,26,.74);border-bottom:1px solid rgba(216,180,115,.18);">
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,44px);height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <a href="#top" style="display:flex;flex-direction:column;gap:2px;text-decoration:none;flex-shrink:0;">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;letter-spacing:.3em;color:#F8F2EA;line-height:1;">AURA</span>
+        <span style="font-size:8.5px;font-weight:400;letter-spacing:.52em;color:#D8B473;line-height:1;">NAILS</span>
+      </a>
+
+      <div style="display:{{ desktopNavDisplay }};align-items:center;gap:clamp(14px,2.2vw,34px);">
+        <a href="#top" style="font-size:13px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,234,242,.78);transition:color .3s ease;" style-hover="color:#D8B473;">Home</a>
+        <a href="#about" style="font-size:13px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,234,242,.78);transition:color .3s ease;" style-hover="color:#D8B473;">About</a>
+        <a href="#services" style="font-size:13px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,234,242,.78);transition:color .3s ease;" style-hover="color:#D8B473;">Services</a>
+        <a href="#gallery" style="font-size:13px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,234,242,.78);transition:color .3s ease;" style-hover="color:#D8B473;">Gallery</a>
+        <a href="#reviews" style="font-size:13px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,234,242,.78);transition:color .3s ease;" style-hover="color:#D8B473;">Reviews</a>
+        <a href="#location" style="font-size:13px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,234,242,.78);transition:color .3s ease;" style-hover="color:#D8B473;">Location</a>
+        <a href="https://book.gocheckin.net/v3/nail-salon/aura-nails-18840/choose-service" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;background:linear-gradient(100deg,#FF9CC2,#A98CFF 52%,#56E0C4);color:#20142E;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;background-size:200% 100%;transition:box-shadow .4s ease,transform .4s ease,background-position .6s ease;" style-hover="box-shadow:0 12px 34px rgba(169,140,255,.45);transform:translateY(-2px);background-position:100% 50%;color:#20142E;">Book Now</a>
+      </div>
+
+      <button type="button" onClick="{{ toggleMenu }}" aria-label="Menu" style="display:{{ burgerDisplay }};align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;border:1px solid rgba(216,180,115,.4);background:rgba(248,242,234,.04);color:#F8F2EA;cursor:pointer;transition:border-color .3s ease,background .3s ease;" style-hover="border-color:#D8B473;background:rgba(216,180,115,.14);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg>
+      </button>
+    </div>
+
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top:1px solid rgba(216,180,115,.16);padding:14px clamp(18px,5vw,44px) 26px;display:flex;flex-direction:column;gap:2px;animation:fadeUp .4s ease both;">
+        <a href="#top" onClick="{{ closeMenu }}" style="padding:14px 4px;font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.1em;color:#F8F2EA;border-bottom:1px solid rgba(248,242,234,.08);">Home</a>
+        <a href="#about" onClick="{{ closeMenu }}" style="padding:14px 4px;font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.1em;color:#F8F2EA;border-bottom:1px solid rgba(248,242,234,.08);">About</a>
+        <a href="#services" onClick="{{ closeMenu }}" style="padding:14px 4px;font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.1em;color:#F8F2EA;border-bottom:1px solid rgba(248,242,234,.08);">Services</a>
+        <a href="#gallery" onClick="{{ closeMenu }}" style="padding:14px 4px;font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.1em;color:#F8F2EA;border-bottom:1px solid rgba(248,242,234,.08);">Gallery</a>
+        <a href="#reviews" onClick="{{ closeMenu }}" style="padding:14px 4px;font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.1em;color:#F8F2EA;border-bottom:1px solid rgba(248,242,234,.08);">Reviews</a>
+        <a href="#location" onClick="{{ closeMenu }}" style="padding:14px 4px;font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.1em;color:#F8F2EA;border-bottom:1px solid rgba(248,242,234,.08);">Location &amp; Hours</a>
+        <a href="https://book.gocheckin.net/v3/nail-salon/aura-nails-18840/choose-service" target="_blank" rel="noopener" onClick="{{ closeMenu }}" style="margin-top:18px;text-align:center;padding:17px 24px;border-radius:999px;background:linear-gradient(100deg,#FF9CC2,#A98CFF 52%,#56E0C4);color:#20142E;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;">Book Now</a>
+      </div>
+    </sc-if>
+  </nav>
+
+  <section id="top" data-screen-label="Hero" style="position:relative;overflow:hidden;background:#140E1C;padding:clamp(140px,17vh,200px) 0 clamp(80px,10vw,130px);">
+    <div style="position:absolute;inset:-20% -10%;pointer-events:none;">
+      <div data-aurora style="position:absolute;top:-6%;left:-8%;width:62vw;height:62vw;border-radius:50%;background:radial-gradient(circle at 50% 50%, rgba(86,224,196,.5), rgba(86,224,196,0) 68%);filter:blur(70px);animation:auroraA {{ auroraDur }} ease-in-out infinite;animation-play-state:{{ auroraPlay }};"></div>
+      <div data-aurora style="position:absolute;top:2%;right:-10%;width:58vw;height:58vw;border-radius:50%;background:radial-gradient(circle at 50% 50%, rgba(169,140,255,.55), rgba(169,140,255,0) 66%);filter:blur(80px);animation:auroraB {{ auroraDurSlow }} ease-in-out infinite;animation-play-state:{{ auroraPlay }};"></div>
+      <div data-aurora style="position:absolute;bottom:-18%;left:22%;width:60vw;height:46vw;border-radius:50%;background:radial-gradient(circle at 50% 50%, rgba(255,156,194,.45), rgba(255,156,194,0) 70%);filter:blur(80px);animation:auroraC {{ auroraDur }} ease-in-out infinite;animation-play-state:{{ auroraPlay }};"></div>
+      <div data-aurora style="position:absolute;top:26%;left:-14%;width:128%;height:34%;background:linear-gradient(92deg, rgba(141,233,180,0) 0%, rgba(141,233,180,.22) 22%, rgba(86,224,196,.26) 46%, rgba(169,140,255,.24) 68%, rgba(255,156,194,0) 100%);filter:blur(58px);animation:bandDrift {{ auroraDurSlow }} ease-in-out infinite;animation-play-state:{{ auroraPlay }};"></div>
+    </div>
+    <div style="position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%, rgba(20,14,28,0) 30%, rgba(20,14,28,.72) 100%);pointer-events:none;"></div>
+
+    <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(46px,6vw,80px);align-items:center;">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:11px;padding:9px 16px 9px 13px;border:1px solid rgba(216,180,115,.42);border-radius:999px;max-width:100%;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,38px);background:rgba(248,242,234,.05);">
+          <svg data-twinkle width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D8B473" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="animation:twinkle 3.4s ease-in-out infinite;"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"></path><path d="M5 3v4"></path><path d="M19 17v4"></path><path d="M3 5h4"></path><path d="M17 19h4"></path></svg>
+          <span style="font-size:10.5px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:#E8DCC6;">Nail Studio · Glendale, AZ</span>
+        </div>
+
+        <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(44px,11vw,138px);line-height:.92;letter-spacing:.045em;color:#FBF6EF;text-wrap:balance;">Aura<br><em data-shimmer style="font-style:italic;font-weight:300;background:linear-gradient(100deg,#FFC2D8,#C9B4FF 30%,#7FE9DA 58%,#FFC2D8 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 9s linear infinite;">Nails</em></h1>
+
+        <p style="margin:clamp(26px,4vw,36px) 0 0;max-width:560px;font-size:clamp(16.5px,1.5vw,19px);font-weight:300;line-height:1.75;color:rgba(245,238,244,.8);text-wrap:pretty;">Manicures may not be a necessity, but they are a service that truly transforms a client and gives them a feeling of beauty and happiness.</p>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:clamp(26px,3.5vw,34px) 0 clamp(30px,4vw,42px);">
+          <div style="display:flex;gap:3px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#D8B473"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#D8B473"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#D8B473"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#D8B473"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#D8B473"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+          </div>
+          <span style="font-size:14.5px;font-weight:300;letter-spacing:.09em;color:rgba(245,238,244,.74);">4.8 · 190 Google Reviews</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:14px;">
+          <a href="https://book.gocheckin.net/v3/nail-salon/aura-nails-18840/choose-service" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:19px 34px;border-radius:999px;background:linear-gradient(100deg,#FF9CC2,#A98CFF 52%,#56E0C4);background-size:200% 100%;color:#20142E;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;transition:box-shadow .45s ease,transform .45s ease,background-position .7s ease;box-shadow:0 10px 30px rgba(169,140,255,.28);" style-hover="box-shadow:0 18px 46px rgba(255,156,194,.42);transform:translateY(-3px);background-position:100% 50%;color:#20142E;">
+            Book Now
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+          </a>
+          <a href="#services" style="display:inline-flex;align-items:center;gap:10px;padding:19px 32px;border-radius:999px;border:1px solid rgba(216,180,115,.5);color:#F3EBE0;font-size:13px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;transition:background .4s ease,border-color .4s ease,color .4s ease;" style-hover="background:rgba(216,180,115,.14);border-color:#D8B473;color:#FBF6EF;">View Services</a>
+        </div>
+      </div>
+
+      <div style="position:relative;min-height:clamp(360px,46vw,560px);">
+        <div data-float style="position:absolute;top:0;right:4%;width:min(66%,340px);aspect-ratio:4/5;border-radius:200px 200px 24px 24px;overflow:hidden;border:1px solid rgba(216,180,115,.45);box-shadow:0 34px 90px rgba(9,5,16,.6);animation:floatSoft 8s ease-in-out infinite;">
+          <img src="uploads/Images/1787871179500_image.png" alt="Gold-accented almond nails by Aura Nails" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div data-float style="position:absolute;bottom:0;left:0;width:min(58%,290px);aspect-ratio:3/4;border-radius:24px 24px 160px 160px;overflow:hidden;border:1px solid rgba(255,156,194,.4);box-shadow:0 30px 70px rgba(9,5,16,.55);animation:floatSoft 9.5s ease-in-out .8s infinite;">
+          <img src="uploads/Images/1787871158239_image.png" alt="Pink French tip nails by Aura Nails" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div data-aurora style="position:absolute;bottom:14%;right:0;width:58%;height:38%;border-radius:50%;background:radial-gradient(circle,rgba(86,224,196,.4),rgba(86,224,196,0) 70%);filter:blur(46px);animation:auroraC {{ auroraDur }} ease-in-out infinite;animation-play-state:{{ auroraPlay }};"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" data-screen-label="About" style="position:relative;background:#F8F2EA;color:#2A1F33;padding:clamp(78px,10vw,138px) 0;">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#56E0C4,#A98CFF 40%,#FF9CC2 70%,#D8B473);"></div>
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,44px);">
+      <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(40px,5vw,84px);align-items:start;">
+        <div>
+          <div style="font-size:10.5px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:#A5793B;margin-bottom:20px;">The Studio</div>
+          <h2 style="margin:0 0 26px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,5.2vw,64px);line-height:1.05;letter-spacing:.03em;color:#2A1F33;">We don't just do nails —<br><em style="font-style:italic;color:#7A4E8C;">we create experiences.</em></h2>
+          <div style="width:74px;height:1px;background:linear-gradient(90deg,#D8B473,rgba(216,180,115,0));"></div>
+        </div>
+        <div>
+          <p style="margin:0;font-size:clamp(16px,1.35vw,17.5px);font-weight:300;line-height:1.85;color:#4C3D57;text-wrap:pretty;">At Aura Nails, we don't just do nails – we create experiences. Located in the heart of Glendale, AZ 85308, our modern, chic nail salon is your go-to destination for flawless manicures, relaxing pedicures, and trend-setting nail art. Whether you're looking for a quick polish refresh or a full-on glam set, our talented technicians are here to bring your vision to life with precision, care, and a touch of flair.</p>
+          <p style="margin:20px 0 0;font-size:clamp(16px,1.35vw,17.5px);font-weight:300;line-height:1.85;color:#4C3D57;text-wrap:pretty;">We specialize in everything from classic gel sets to the latest nail trends in Glendale, including Gel X extensions, ombre designs, and custom nail art that's as unique as you are. With a clean, cozy atmosphere and a passion for perfection, Aura Nails sets the standard for what a top-tier nail salon in Glendale, AZ should feel like.</p>
+        </div>
+      </div>
+
+      <div data-reveal style="margin-top:clamp(48px,6vw,80px);padding-top:clamp(38px,4vw,52px);border-top:1px solid rgba(42,31,51,.12);">
+        <div style="font-size:10.5px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:#A5793B;margin-bottom:26px;">Comfort &amp; Access</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));gap:14px;">
+          <div style="display:flex;align-items:center;gap:15px;padding:18px 20px;background:#FFFDFA;border:1px solid rgba(42,31,51,.08);border-radius:18px;transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease;" style-hover="transform:translateY(-4px);box-shadow:0 16px 34px rgba(122,78,140,.14);border-color:rgba(216,180,115,.6);">
+            <span style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid rgba(216,180,115,.55);background:linear-gradient(140deg,rgba(255,156,194,.12),rgba(86,224,196,.12));">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7A4E8C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="4" r="1"></circle><path d="m18 19 1-7-6 1"></path><path d="m5 8 3-3 5.5 3-2.36 3.5"></path><path d="M4.24 14.5a5 5 0 0 0 6.88 6"></path><path d="M13.76 17.5a5 5 0 0 0-6.88-6"></path></svg>
+            </span>
+            <span style="font-size:14.5px;font-weight:300;letter-spacing:.02em;color:#3A2C45;">Wheelchair Accessible Entrance</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:15px;padding:18px 20px;background:#FFFDFA;border:1px solid rgba(42,31,51,.08);border-radius:18px;transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease;" style-hover="transform:translateY(-4px);box-shadow:0 16px 34px rgba(122,78,140,.14);border-color:rgba(216,180,115,.6);">
+            <span style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid rgba(216,180,115,.55);background:linear-gradient(140deg,rgba(255,156,194,.12),rgba(86,224,196,.12));">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7A4E8C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9 17V7h4a3 3 0 0 1 0 6H9"></path></svg>
+            </span>
+            <span style="font-size:14.5px;font-weight:300;letter-spacing:.02em;color:#3A2C45;">Accessible Parking</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:15px;padding:18px 20px;background:#FFFDFA;border:1px solid rgba(42,31,51,.08);border-radius:18px;transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease;" style-hover="transform:translateY(-4px);box-shadow:0 16px 34px rgba(122,78,140,.14);border-color:rgba(216,180,115,.6);">
+            <span style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid rgba(216,180,115,.55);background:linear-gradient(140deg,rgba(255,156,194,.12),rgba(86,224,196,.12));">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7A4E8C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h3a2 2 0 0 1 2 2v14"></path><path d="M2 20h3"></path><path d="M13 20h9"></path><path d="M10 12v.01"></path><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V3.062a1 1 0 0 1 .758-.97l6-1.5A1 1 0 0 1 13 1.562z"></path></svg>
+            </span>
+            <span style="font-size:14.5px;font-weight:300;letter-spacing:.02em;color:#3A2C45;">Accessible Restroom</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:15px;padding:18px 20px;background:#FFFDFA;border:1px solid rgba(42,31,51,.08);border-radius:18px;transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease;" style-hover="transform:translateY(-4px);box-shadow:0 16px 34px rgba(122,78,140,.14);border-color:rgba(216,180,115,.6);">
+            <span style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid rgba(216,180,115,.55);background:linear-gradient(140deg,rgba(255,156,194,.12),rgba(86,224,196,.12));">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7A4E8C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="5" r="1"></circle><path d="m6 20 3-6 3 6"></path><path d="m3 8 6 2 6-2"></path><path d="M9 10v4"></path><circle cx="18" cy="5" r="1"></circle><path d="M18 10v10"></path><path d="m15 10 3-2 3 2v4h-6z"></path></svg>
+            </span>
+            <span style="font-size:14.5px;font-weight:300;letter-spacing:.02em;color:#3A2C45;">Gender-Neutral Restroom</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:15px;padding:18px 20px;background:#FFFDFA;border:1px solid rgba(42,31,51,.08);border-radius:18px;transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease;" style-hover="transform:translateY(-4px);box-shadow:0 16px 34px rgba(122,78,140,.14);border-color:rgba(216,180,115,.6);">
+            <span style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid rgba(216,180,115,.55);background:linear-gradient(140deg,rgba(255,156,194,.12),rgba(86,224,196,.12));">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7A4E8C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.86a10 10 0 0 1 14 0"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path></svg>
+            </span>
+            <span style="font-size:14.5px;font-weight:300;letter-spacing:.02em;color:#3A2C45;">Free Wi-Fi</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:15px;padding:18px 20px;background:#FFFDFA;border:1px solid rgba(42,31,51,.08);border-radius:18px;transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease;" style-hover="transform:translateY(-4px);box-shadow:0 16px 34px rgba(122,78,140,.14);border-color:rgba(216,180,115,.6);">
+            <span style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid rgba(216,180,115,.55);background:linear-gradient(140deg,rgba(255,156,194,.12),rgba(86,224,196,.12));">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7A4E8C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+            </span>
+            <span style="font-size:14.5px;font-weight:300;letter-spacing:.02em;color:#3A2C45;">Cards · Zelle · Venmo Accepted</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" data-screen-label="Services" style="position:relative;background:#FCF7F1;color:#2A1F33;padding:clamp(78px,10vw,138px) 0;overflow:hidden;">
+    <div data-aurora style="position:absolute;top:-14%;right:-12%;width:52vw;height:52vw;border-radius:50%;background:radial-gradient(circle,rgba(169,140,255,.18),rgba(169,140,255,0) 68%);filter:blur(70px);pointer-events:none;animation:auroraB {{ auroraDurSlow }} ease-in-out infinite;animation-play-state:{{ auroraPlay }};"></div>
+    <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,44px);">
+      <div data-reveal style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:clamp(40px,5vw,64px);">
+        <div>
+          <div style="font-size:10.5px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:#A5793B;margin-bottom:18px;">The Menu</div>
+          <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,5.2vw,64px);line-height:1.05;letter-spacing:.03em;">Services &amp; Pricing</h2>
+        </div>
+        <a href="https://book.gocheckin.net/v3/nail-salon/aura-nails-18840/choose-service" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:11px;padding:17px 30px;border-radius:999px;background:linear-gradient(100deg,#FF9CC2,#A98CFF 52%,#56E0C4);background-size:200% 100%;color:#20142E;font-size:12.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;transition:box-shadow .45s ease,transform .45s ease,background-position .7s ease;" style-hover="box-shadow:0 16px 40px rgba(169,140,255,.4);transform:translateY(-3px);background-position:100% 50%;color:#20142E;">Book This Service
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+        </a>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,2.6vw,32px);align-items:start;">
+
+        <div data-reveal style="background:#FFFDFA;border:1px solid rgba(42,31,51,.08);border-radius:26px;padding:clamp(28px,3.4vw,42px);box-shadow:0 2px 20px rgba(122,78,140,.06);transition:transform .45s ease,box-shadow .45s ease,border-color .45s ease;" style-hover="transform:translateY(-6px);box-shadow:0 26px 60px rgba(122,78,140,.16);border-color:rgba(216,180,115,.55);">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+            <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(27px,2.6vw,34px);letter-spacing:.12em;text-transform:uppercase;color:#2A1F33;">Manicures</h3>
+          </div>
+          <div style="height:1px;background:linear-gradient(90deg,#D8B473,rgba(216,180,115,0));margin-bottom:26px;"></div>
+
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Basic Manicure</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$20</span>
+          </div>
+          <div style="padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              <span style="font-size:16px;font-weight:400;color:#2F2339;">Deluxe Manicure</span>
+              <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+              <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$40</span>
+            </div>
+            <p style="margin:7px 0 0;font-size:13.5px;font-weight:300;line-height:1.6;color:#7C6C86;max-width:42ch;">Basic Manicure plus hand treatments: sugar scrub and collagen gloves.</p>
+          </div>
+          <div style="padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              <span style="font-size:16px;font-weight:400;color:#2F2339;">Gel Manicure</span>
+              <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+              <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$35 / $40</span>
+            </div>
+            <p style="margin:7px 0 0;font-size:13.5px;font-weight:300;line-height:1.6;color:#7C6C86;">Soak-off add-on: $5</p>
+          </div>
+          <div style="padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              <span style="font-size:16px;font-weight:400;color:#2F2339;">Manicure (Regular)</span>
+              <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+              <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$15</span>
+            </div>
+            <sc-if value="{{ showLaunchNotes }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:9px;display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px dashed rgba(216,180,115,.75);border-radius:999px;background:rgba(216,180,115,.12);">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8E6524" stroke-width="1.3" stroke-linecap="round"><path d="M12 9v4"></path><path d="M12 17h.01"></path><circle cx="12" cy="12" r="10"></circle></svg>
+                <span style="font-size:11.5px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;color:#8E6524;">Pre-launch: confirm vs. Basic Manicure</span>
+              </div>
+            </sc-if>
+          </div>
+          <div style="padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              <span style="font-size:16px;font-weight:400;color:#2F2339;">Manicure (Gel)</span>
+              <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+              <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$25</span>
+            </div>
+            <sc-if value="{{ showLaunchNotes }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:9px;display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px dashed rgba(216,180,115,.75);border-radius:999px;background:rgba(216,180,115,.12);">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8E6524" stroke-width="1.3" stroke-linecap="round"><path d="M12 9v4"></path><path d="M12 17h.01"></path><circle cx="12" cy="12" r="10"></circle></svg>
+                <span style="font-size:11.5px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;color:#8E6524;">Pre-launch: confirm vs. Gel Manicure</span>
+              </div>
+            </sc-if>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Polish Only (Regular / Gel)</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$10 / $15</span>
+          </div>
+        </div>
+
+        <div data-reveal style="background:#FFFDFA;border:1px solid rgba(42,31,51,.08);border-radius:26px;padding:clamp(28px,3.4vw,42px);box-shadow:0 2px 20px rgba(122,78,140,.06);transition:transform .45s ease,box-shadow .45s ease,border-color .45s ease;" style-hover="transform:translateY(-6px);box-shadow:0 26px 60px rgba(122,78,140,.16);border-color:rgba(216,180,115,.55);">
+          <h3 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(27px,2.6vw,34px);letter-spacing:.12em;text-transform:uppercase;color:#2A1F33;">Pedicures</h3>
+          <div style="height:1px;background:linear-gradient(90deg,#D8B473,rgba(216,180,115,0));margin-bottom:26px;"></div>
+
+          <div style="padding:0 0 13px;">
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              <span style="font-size:16px;font-weight:400;color:#2F2339;">Basic Pedicure</span>
+              <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+              <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$30 / $45</span>
+            </div>
+            <p style="margin:7px 0 0;font-size:13.5px;font-weight:300;line-height:1.6;color:#7C6C86;max-width:44ch;">Nail &amp; cuticle trim, lotion massage, hot rocks, hot towel, polish of choice.</p>
+          </div>
+          <div style="padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              <span style="font-size:16px;font-weight:400;color:#2F2339;">Deluxe Pedicure</span>
+              <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+              <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$40 / $55</span>
+            </div>
+            <p style="margin:7px 0 0;font-size:13.5px;font-weight:300;line-height:1.6;color:#7C6C86;max-width:44ch;">Basic Pedicure plus callus removal, sugar scrub, hot stones, regular polish.</p>
+          </div>
+          <div style="padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              <span style="font-size:16px;font-weight:400;color:#2F2339;">Orange Pedicure</span>
+              <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+              <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$50 / $65</span>
+            </div>
+            <p style="margin:7px 0 0;font-size:13.5px;font-weight:300;line-height:1.6;color:#7C6C86;max-width:44ch;">Orange-infused soak, citrus scrub, vitamin-rich orange lotion massage, warm paraffin wax.</p>
+          </div>
+          <div style="padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              <span style="font-size:16px;font-weight:400;color:#2F2339;">Collagen Pedicure</span>
+              <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+              <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$60 / $75</span>
+            </div>
+            <p style="margin:7px 0 0;font-size:13.5px;font-weight:300;line-height:1.6;color:#7C6C86;max-width:44ch;">Exfoliation, collagen mask wrap, collagen socks, extended collagen lotion massage.</p>
+          </div>
+          <div style="padding:13px 0;border-top:1px solid rgba(42,31,51,.07);background:linear-gradient(100deg,rgba(216,180,115,.1),rgba(255,156,194,.06));border-radius:14px;padding-left:14px;padding-right:14px;margin-top:2px;">
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              <span style="font-size:16px;font-weight:500;color:#2F2339;">Aura Golden Touch Pedicure</span>
+              <span style="flex:1;border-bottom:1px dotted rgba(142,101,36,.4);"></span>
+              <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$80 / $95</span>
+            </div>
+            <p style="margin:7px 0 0;font-size:13.5px;font-weight:300;line-height:1.6;color:#7C6C86;max-width:44ch;">Exfoliation, gold hydrating mask, extended massage, warm paraffin, golden shimmer finish.</p>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);margin-top:11px;">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Pumpkin Pie Pedicure</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$65</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Pedicure (Regular)</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$25</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Pedicure (Gel)</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$35</span>
+          </div>
+        </div>
+
+        <div data-reveal style="background:#FFFDFA;border:1px solid rgba(42,31,51,.08);border-radius:26px;padding:clamp(28px,3.4vw,42px);box-shadow:0 2px 20px rgba(122,78,140,.06);transition:transform .45s ease,box-shadow .45s ease,border-color .45s ease;" style-hover="transform:translateY(-6px);box-shadow:0 26px 60px rgba(122,78,140,.16);border-color:rgba(216,180,115,.55);">
+          <h3 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(27px,2.6vw,34px);letter-spacing:.12em;text-transform:uppercase;color:#2A1F33;">Mani-Pedi Combos</h3>
+          <div style="height:1px;background:linear-gradient(90deg,#D8B473,rgba(216,180,115,0));margin-bottom:26px;"></div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Combo (Regular)</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$35</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Combo (Gel)</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$55</span>
+          </div>
+
+          <h3 style="margin:clamp(34px,4vw,46px) 0 8px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(27px,2.6vw,34px);letter-spacing:.12em;text-transform:uppercase;color:#2A1F33;">Waxing</h3>
+          <div style="height:1px;background:linear-gradient(90deg,#D8B473,rgba(216,180,115,0));margin-bottom:26px;"></div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Eyebrows</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$14+</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Lip &amp; Chin</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$18+</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Face</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$38+</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Underarm</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$25</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Back</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$45+</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Half Leg / Full Leg</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$35+ / $50+</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Half Arm / Full Arm</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$25+ / $50+</span>
+          </div>
+        </div>
+
+        <div data-reveal style="background:#FFFDFA;border:1px solid rgba(42,31,51,.08);border-radius:26px;padding:clamp(28px,3.4vw,42px);box-shadow:0 2px 20px rgba(122,78,140,.06);transition:transform .45s ease,box-shadow .45s ease,border-color .45s ease;" style-hover="transform:translateY(-6px);box-shadow:0 26px 60px rgba(122,78,140,.16);border-color:rgba(216,180,115,.55);">
+          <h3 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(27px,2.6vw,34px);letter-spacing:.12em;text-transform:uppercase;color:#2A1F33;">Add-Ons &amp; Enhancements</h3>
+          <div style="height:1px;background:linear-gradient(90deg,#D8B473,rgba(216,180,115,0));margin-bottom:26px;"></div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Matte Top Coat</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$5</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Chrome / Cat Eye / Ombré</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$15</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Cuticle Trim</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$8</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Soak-Off (no new service)</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$20</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Nail Repair</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$7+</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">French Tip (Regular / Dipping)</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$8 / $10</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:13px 0 0;border-top:1px solid rgba(42,31,51,.07);">
+            <span style="font-size:16px;font-weight:400;color:#2F2339;">Curved French</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.26);"></span>
+            <span style="font-size:16px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#8E6524;">$15</span>
+          </div>
+
+          <div style="margin-top:clamp(30px,3.6vw,40px);padding:24px;border-radius:20px;background:linear-gradient(120deg,#20142E,#3A2350 60%,#1E3B44);color:#F6EFE8;">
+            <p style="margin:0 0 16px;font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:300;line-height:1.35;letter-spacing:.02em;">Not sure what to book? Start with a Gel Manicure — our most-requested set.</p>
+            <a href="https://book.gocheckin.net/v3/nail-salon/aura-nails-18840/choose-service" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;border:1px solid rgba(216,180,115,.6);color:#F8F2EA;font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;transition:background .4s ease,color .4s ease;" style-hover="background:rgba(216,180,115,.18);color:#FFFDFA;">Book Online
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" data-screen-label="Gallery" style="position:relative;background:#140E1C;padding:clamp(78px,10vw,138px) 0;overflow:hidden;">
+    <div data-aurora style="position:absolute;top:6%;left:-16%;width:60vw;height:44vw;border-radius:50%;background:radial-gradient(circle,rgba(86,224,196,.22),rgba(86,224,196,0) 70%);filter:blur(80px);pointer-events:none;animation:auroraA {{ auroraDurSlow }} ease-in-out infinite;animation-play-state:{{ auroraPlay }};"></div>
+    <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,44px);">
+      <div data-reveal style="max-width:640px;margin-bottom:clamp(38px,4.6vw,58px);">
+        <div style="font-size:10.5px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:#D8B473;margin-bottom:18px;">Our Work</div>
+        <h2 style="margin:0 0 18px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,5.2vw,64px);line-height:1.05;letter-spacing:.03em;color:#FBF6EF;">The Gallery</h2>
+        <p style="margin:0;font-size:16.5px;font-weight:300;line-height:1.75;color:rgba(245,238,244,.7);">Recent sets from the studio. Tap any image to view it full size.</p>
+      </div>
+
+      <div onClick="{{ onGalleryClick }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));grid-auto-rows:clamp(140px,17vw,210px);gap:clamp(12px,1.4vw,18px);">
+        <button type="button" data-i="0" style="grid-row:span 2;position:relative;padding:0;border:1px solid rgba(216,180,115,.22);border-radius:22px;overflow:hidden;background:#1E1529;cursor:zoom-in;transition:transform .5s ease,border-color .5s ease,box-shadow .5s ease;" style-hover="transform:translateY(-5px);border-color:rgba(216,180,115,.75);box-shadow:0 24px 54px rgba(9,5,16,.6);">
+          <img src="uploads/Images/1787871113944_image.png" alt="Red and gold jeweled nail art" style="width:100%;height:100%;object-fit:cover;">
+        </button>
+        <button type="button" data-i="1" style="position:relative;padding:0;border:1px solid rgba(216,180,115,.22);border-radius:22px;overflow:hidden;background:#1E1529;cursor:zoom-in;transition:transform .5s ease,border-color .5s ease,box-shadow .5s ease;" style-hover="transform:translateY(-5px);border-color:rgba(216,180,115,.75);box-shadow:0 24px 54px rgba(9,5,16,.6);">
+          <img src="uploads/Images/1787871126185_image.png" alt="Brown floral long square nails" style="width:100%;height:100%;object-fit:cover;">
+        </button>
+        <button type="button" data-i="2" style="grid-row:span 2;position:relative;padding:0;border:1px solid rgba(216,180,115,.22);border-radius:22px;overflow:hidden;background:#1E1529;cursor:zoom-in;transition:transform .5s ease,border-color .5s ease,box-shadow .5s ease;" style-hover="transform:translateY(-5px);border-color:rgba(216,180,115,.75);box-shadow:0 24px 54px rgba(9,5,16,.6);">
+          <img src="uploads/Images/1787871158239_image.png" alt="Pink French tip coffin nails with flowers" style="width:100%;height:100%;object-fit:cover;">
+        </button>
+        <button type="button" data-i="3" style="position:relative;padding:0;border:1px solid rgba(216,180,115,.22);border-radius:22px;overflow:hidden;background:#1E1529;cursor:zoom-in;transition:transform .5s ease,border-color .5s ease,box-shadow .5s ease;" style-hover="transform:translateY(-5px);border-color:rgba(216,180,115,.75);box-shadow:0 24px 54px rgba(9,5,16,.6);">
+          <img src="uploads/Images/1787871133454_image.png" alt="Cobalt blue and gold stiletto nails" style="width:100%;height:100%;object-fit:cover;">
+        </button>
+        <button type="button" data-i="4" style="position:relative;padding:0;border:1px solid rgba(216,180,115,.22);border-radius:22px;overflow:hidden;background:#1E1529;cursor:zoom-in;transition:transform .5s ease,border-color .5s ease,box-shadow .5s ease;" style-hover="transform:translateY(-5px);border-color:rgba(216,180,115,.75);box-shadow:0 24px 54px rgba(9,5,16,.6);">
+          <img src="uploads/Images/1787871140720_image.png" alt="Red glitter French almond nails" style="width:100%;height:100%;object-fit:cover;">
+        </button>
+        <button type="button" data-i="5" style="grid-row:span 2;position:relative;padding:0;border:1px solid rgba(216,180,115,.22);border-radius:22px;overflow:hidden;background:#1E1529;cursor:zoom-in;transition:transform .5s ease,border-color .5s ease,box-shadow .5s ease;" style-hover="transform:translateY(-5px);border-color:rgba(216,180,115,.75);box-shadow:0 24px 54px rgba(9,5,16,.6);">
+          <img src="uploads/Images/1787871179500_image.png" alt="Gold chrome and pearl almond nails" style="width:100%;height:100%;object-fit:cover;">
+        </button>
+        <button type="button" data-i="6" style="position:relative;padding:0;border:1px solid rgba(216,180,115,.22);border-radius:22px;overflow:hidden;background:#1E1529;cursor:zoom-in;transition:transform .5s ease,border-color .5s ease,box-shadow .5s ease;" style-hover="transform:translateY(-5px);border-color:rgba(216,180,115,.75);box-shadow:0 24px 54px rgba(9,5,16,.6);">
+          <img src="uploads/Images/1787871171025_image.png" alt="Short milky nails with gold accents" style="width:100%;height:100%;object-fit:cover;">
+        </button>
+        <button type="button" data-i="7" style="position:relative;padding:0;border:1px solid rgba(216,180,115,.22);border-radius:22px;overflow:hidden;background:#1E1529;cursor:zoom-in;transition:transform .5s ease,border-color .5s ease,box-shadow .5s ease;" style-hover="transform:translateY(-5px);border-color:rgba(216,180,115,.75);box-shadow:0 24px 54px rgba(9,5,16,.6);">
+          <img src="uploads/Images/1787871221327_image.png" alt="Metallic blue chrome stiletto nails" style="width:100%;height:100%;object-fit:cover;">
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" data-screen-label="Reviews" style="position:relative;background:#F8F2EA;color:#2A1F33;padding:clamp(78px,10vw,138px) 0;">
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#D8B473,#FF9CC2 32%,#A98CFF 62%,#56E0C4);"></div>
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,44px);">
+      <div data-reveal style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:clamp(36px,4.4vw,54px);">
+        <div>
+          <div style="font-size:10.5px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:#A5793B;margin-bottom:18px;">Loved Locally</div>
+          <h2 style="margin:0 0 20px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,5.2vw,64px);line-height:1.05;letter-spacing:.03em;">4.8 out of 5</h2>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="display:flex;gap:3px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+            </div>
+            <span style="font-size:15px;font-weight:300;letter-spacing:.06em;color:#6B5C74;">190 Google Reviews</span>
+          </div>
+        </div>
+        <a href="https://g.co/kgs/9DEXD3k" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:11px;padding:16px 28px;border-radius:999px;border:1px solid rgba(42,31,51,.2);color:#2A1F33;font-size:12.5px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;transition:background .4s ease,border-color .4s ease,transform .4s ease,color .4s ease;" style-hover="background:#20142E;border-color:#20142E;color:#F8F2EA;transform:translateY(-3px);">Read on Google
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+        </a>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(20px,2.4vw,30px);">
+        <figure data-reveal style="margin:0;position:relative;background:#FFFDFA;border:1px solid rgba(42,31,51,.08);border-radius:26px;padding:clamp(30px,3.4vw,44px);transition:transform .45s ease,box-shadow .45s ease,border-color .45s ease;" style-hover="transform:translateY(-6px);box-shadow:0 26px 60px rgba(122,78,140,.16);border-color:rgba(216,180,115,.55);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:64px;line-height:.6;color:rgba(216,180,115,.6);margin-bottom:14px;">“</div>
+          <blockquote style="margin:0;font-size:17px;font-weight:300;line-height:1.8;color:#4C3D57;text-wrap:pretty;">Jenny is my girl! She is so sweet, she makes my experience with her great everytime, she gives great suggestions for design inspos too! Its great having an amazing nail salon so close to home; love that I can book online and they are always accommodating to my schedule and I to theirs! Highly recommend Aura nails for your next visit.</blockquote>
+          <figcaption style="margin-top:26px;padding-top:22px;border-top:1px solid rgba(42,31,51,.1);display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+            <span style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:linear-gradient(135deg,#FF9CC2,#A98CFF);color:#20142E;font-family:'Cormorant Garamond',serif;font-size:20px;">S</span>
+            <span style="display:flex;flex-direction:column;gap:4px;">
+              <span style="font-size:15.5px;font-weight:400;letter-spacing:.03em;color:#2A1F33;">Samantha Bowlin</span>
+              <span style="display:flex;align-items:center;gap:8px;">
+                <span style="display:flex;gap:2px;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+                </span>
+                <span style="font-size:13px;font-weight:300;color:#8A7B93;">2 months ago</span>
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure data-reveal style="margin:0;position:relative;background:#FFFDFA;border:1px solid rgba(42,31,51,.08);border-radius:26px;padding:clamp(30px,3.4vw,44px);transition:transform .45s ease,box-shadow .45s ease,border-color .45s ease;" style-hover="transform:translateY(-6px);box-shadow:0 26px 60px rgba(122,78,140,.16);border-color:rgba(216,180,115,.55);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:64px;line-height:.6;color:rgba(216,180,115,.6);margin-bottom:14px;">“</div>
+          <blockquote style="margin:0;font-size:17px;font-weight:300;line-height:1.8;color:#4C3D57;text-wrap:pretty;">Such a great experience! He was patient, detail-oriented, and made sure I was comfortable from start to finish. It was so nice not to feel rushed like at most salons. I left relaxed and happy with the results — I'll absolutely be returning.</blockquote>
+          <figcaption style="margin-top:26px;padding-top:22px;border-top:1px solid rgba(42,31,51,.1);display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+            <span style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:linear-gradient(135deg,#56E0C4,#A98CFF);color:#20142E;font-family:'Cormorant Garamond',serif;font-size:20px;">T</span>
+            <span style="display:flex;flex-direction:column;gap:4px;">
+              <span style="font-size:15.5px;font-weight:400;letter-spacing:.03em;color:#2A1F33;">Toni Perkins</span>
+              <span style="display:flex;align-items:center;gap:8px;">
+                <span style="display:flex;gap:2px;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#C99331"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z"></path></svg>
+                </span>
+                <span style="font-size:13px;font-weight:300;color:#8A7B93;">5 months ago</span>
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="location" data-screen-label="Location" style="position:relative;background:#140E1C;padding:clamp(78px,10vw,138px) 0;overflow:hidden;">
+    <div data-aurora style="position:absolute;bottom:-20%;right:-10%;width:56vw;height:48vw;border-radius:50%;background:radial-gradient(circle,rgba(255,156,194,.2),rgba(255,156,194,0) 70%);filter:blur(80px);pointer-events:none;animation:auroraC {{ auroraDurSlow }} ease-in-out infinite;animation-play-state:{{ auroraPlay }};"></div>
+    <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,44px);">
+      <div data-reveal style="max-width:640px;margin-bottom:clamp(38px,4.6vw,58px);">
+        <div style="font-size:10.5px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:#D8B473;margin-bottom:18px;">Visit Us</div>
+        <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,5.2vw,64px);line-height:1.05;letter-spacing:.03em;color:#FBF6EF;">Location &amp; Hours</h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(22px,2.6vw,34px);align-items:start;">
+        <div data-reveal style="display:flex;flex-direction:column;gap:18px;">
+          <div style="padding:clamp(26px,3vw,36px);border-radius:24px;border:1px solid rgba(216,180,115,.28);background:linear-gradient(150deg,rgba(248,242,234,.07),rgba(248,242,234,.02));">
+            <div style="display:flex;gap:16px;align-items:flex-start;">
+              <span style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;border:1px solid rgba(216,180,115,.5);">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D8B473" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </span>
+              <div>
+                <div style="font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(216,180,115,.9);margin-bottom:9px;">Address</div>
+                <p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:clamp(23px,2.2vw,28px);font-weight:300;line-height:1.35;letter-spacing:.02em;color:#FBF6EF;">4232 W Bell Rd, Ste 7<br>Glendale, AZ 85308</p>
+              </div>
+            </div>
+            <div style="height:1px;background:rgba(248,242,234,.1);margin:24px 0;"></div>
+            <div style="display:flex;gap:16px;align-items:flex-start;">
+              <span style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;border:1px solid rgba(216,180,115,.5);">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D8B473" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </span>
+              <div>
+                <div style="font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(216,180,115,.9);margin-bottom:9px;">Call</div>
+                <a href="tel:+14802573419" style="font-family:'Cormorant Garamond',serif;font-size:clamp(23px,2.2vw,28px);font-weight:300;letter-spacing:.04em;color:#FBF6EF;transition:color .3s ease;" style-hover="color:#FF9CC2;">(480) 257-3419</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-radius:24px;overflow:hidden;border:1px solid rgba(216,180,115,.28);background:#1E1529;min-height:300px;position:relative;">
+            <iframe title="Map to Aura Nails, 4232 W Bell Rd Ste 7, Glendale AZ" src="https://www.google.com/maps?q=4232+W+Bell+Rd+Ste+7,+Glendale,+AZ+85308&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:340px;border:0;display:block;filter:saturate(.9) contrast(1.03);"></iframe>
+            <a href="https://www.google.com/maps/search/?api=1&query=4232+W+Bell+Rd+Ste+7,+Glendale,+AZ+85308" target="_blank" rel="noopener" style="position:absolute;bottom:16px;left:16px;display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;background:rgba(20,14,28,.86);backdrop-filter:blur(10px);border:1px solid rgba(216,180,115,.45);color:#F8F2EA;font-size:11.5px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;transition:background .35s ease,color .35s ease;" style-hover="background:#D8B473;color:#20142E;">Get Directions</a>
+          </div>
+        </div>
+
+        <div data-reveal style="padding:clamp(26px,3vw,40px);border-radius:24px;background:#F8F2EA;color:#2A1F33;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px;">
+            <div style="display:flex;align-items:center;gap:13px;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#A5793B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span style="font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#A5793B;">Hours</span>
+            </div>
+            <span style="display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:rgba(42,31,51,.06);font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#4C3D57;">
+              <span data-twinkle style="width:7px;height:7px;border-radius:999px;background:{{ statusDot }};animation:twinkle 2.6s ease-in-out infinite;"></span>
+              {{ openStatus }}
+            </span>
+          </div>
+
+          <div style="display:flex;align-items:baseline;gap:clamp(8px,2.5vw,14px);padding:15px 0;border-top:1px solid rgba(42,31,51,.1);">
+            <span style="font-size:15.5px;font-weight:400;letter-spacing:.06em;color:#2F2339;min-width:min(104px,38%);">Monday</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.22);"></span>
+            <span style="font-size:clamp(13px,3.4vw,15.5px);font-weight:300;white-space:nowrap;color:#4C3D57;">9:30 AM – 7:00 PM</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:clamp(8px,2.5vw,14px);padding:15px 0;border-top:1px solid rgba(42,31,51,.1);">
+            <span style="font-size:15.5px;font-weight:400;letter-spacing:.06em;color:#2F2339;min-width:min(104px,38%);">Tuesday</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.22);"></span>
+            <span style="font-size:clamp(13px,3.4vw,15.5px);font-weight:300;white-space:nowrap;color:#4C3D57;">9:30 AM – 7:00 PM</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:clamp(8px,2.5vw,14px);padding:15px 0;border-top:1px solid rgba(42,31,51,.1);">
+            <span style="font-size:15.5px;font-weight:400;letter-spacing:.06em;color:#8A7B93;min-width:min(104px,38%);">Wednesday</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.22);"></span>
+            <span style="font-size:15.5px;font-weight:300;letter-spacing:.1em;text-transform:uppercase;color:#B0688C;">Closed</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:clamp(8px,2.5vw,14px);padding:15px 0;border-top:1px solid rgba(42,31,51,.1);">
+            <span style="font-size:15.5px;font-weight:400;letter-spacing:.06em;color:#2F2339;min-width:min(104px,38%);">Thursday</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.22);"></span>
+            <span style="font-size:clamp(13px,3.4vw,15.5px);font-weight:300;white-space:nowrap;color:#4C3D57;">9:30 AM – 7:00 PM</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:clamp(8px,2.5vw,14px);padding:15px 0;border-top:1px solid rgba(42,31,51,.1);">
+            <span style="font-size:15.5px;font-weight:400;letter-spacing:.06em;color:#2F2339;min-width:min(104px,38%);">Friday</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.22);"></span>
+            <span style="font-size:clamp(13px,3.4vw,15.5px);font-weight:300;white-space:nowrap;color:#4C3D57;">9:30 AM – 7:00 PM</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:clamp(8px,2.5vw,14px);padding:15px 0;border-top:1px solid rgba(42,31,51,.1);">
+            <span style="font-size:15.5px;font-weight:400;letter-spacing:.06em;color:#2F2339;min-width:min(104px,38%);">Saturday</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.22);"></span>
+            <span style="font-size:clamp(13px,3.4vw,15.5px);font-weight:300;white-space:nowrap;color:#4C3D57;">10:00 AM – 6:00 PM</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:clamp(8px,2.5vw,14px);padding:15px 0;border-top:1px solid rgba(42,31,51,.1);border-bottom:1px solid rgba(42,31,51,.1);">
+            <span style="font-size:15.5px;font-weight:400;letter-spacing:.06em;color:#2F2339;min-width:min(104px,38%);">Sunday</span>
+            <span style="flex:1;border-bottom:1px dotted rgba(42,31,51,.22);"></span>
+            <span style="font-size:clamp(13px,3.4vw,15.5px);font-weight:300;white-space:nowrap;color:#4C3D57;">11:00 AM – 5:00 PM</span>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;">
+            <a href="https://book.gocheckin.net/v3/nail-salon/aura-nails-18840/choose-service" target="_blank" rel="noopener" style="flex:1 1 190px;text-align:center;padding:17px 24px;border-radius:999px;background:linear-gradient(100deg,#FF9CC2,#A98CFF 52%,#56E0C4);background-size:200% 100%;color:#20142E;font-size:12.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:box-shadow .45s ease,transform .45s ease,background-position .7s ease;" style-hover="box-shadow:0 16px 40px rgba(169,140,255,.4);transform:translateY(-3px);background-position:100% 50%;color:#20142E;">Book Now</a>
+            <a href="tel:+14802573419" style="flex:1 1 150px;text-align:center;padding:17px 24px;border-radius:999px;border:1px solid rgba(42,31,51,.22);color:#2A1F33;font-size:12.5px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;transition:background .4s ease,color .4s ease,border-color .4s ease;" style-hover="background:#20142E;border-color:#20142E;color:#F8F2EA;">Call Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer data-screen-label="Footer" style="position:relative;background:#0E0916;padding:clamp(60px,7vw,96px) 0 0;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,rgba(86,224,196,0),#56E0C4 22%,#A98CFF 52%,#FF9CC2 78%,rgba(255,156,194,0));"></div>
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,44px);">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(32px,4vw,56px);padding-bottom:clamp(44px,5vw,64px);">
+        <div>
+          <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:20px;">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:400;letter-spacing:.3em;color:#F8F2EA;line-height:1;">AURA</span>
+            <span style="font-size:9px;font-weight:400;letter-spacing:.52em;color:#D8B473;line-height:1;">NAILS</span>
+          </div>
+          <p style="margin:0 0 18px;font-size:14.5px;font-weight:300;line-height:1.8;color:rgba(245,238,244,.6);">4232 W Bell Rd, Ste 7<br>Glendale, AZ 85308</p>
+          <a href="tel:+14802573419" style="font-size:15px;font-weight:300;letter-spacing:.05em;color:#F2EAF2;transition:color .3s ease;" style-hover="color:#FF9CC2;">(480) 257-3419</a>
+        </div>
+
+        <div>
+          <div style="font-size:10px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#D8B473;margin-bottom:20px;">Explore</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <a href="#about" style="font-size:14.5px;font-weight:300;color:rgba(245,238,244,.7);transition:color .3s ease,padding-left .3s ease;" style-hover="color:#FF9CC2;padding-left:5px;">About</a>
+            <a href="#services" style="font-size:14.5px;font-weight:300;color:rgba(245,238,244,.7);transition:color .3s ease,padding-left .3s ease;" style-hover="color:#FF9CC2;padding-left:5px;">Services</a>
+            <a href="#gallery" style="font-size:14.5px;font-weight:300;color:rgba(245,238,244,.7);transition:color .3s ease,padding-left .3s ease;" style-hover="color:#FF9CC2;padding-left:5px;">Gallery</a>
+            <a href="#reviews" style="font-size:14.5px;font-weight:300;color:rgba(245,238,244,.7);transition:color .3s ease,padding-left .3s ease;" style-hover="color:#FF9CC2;padding-left:5px;">Reviews</a>
+            <a href="#location" style="font-size:14.5px;font-weight:300;color:rgba(245,238,244,.7);transition:color .3s ease,padding-left .3s ease;" style-hover="color:#FF9CC2;padding-left:5px;">Location &amp; Hours</a>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:10px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#D8B473;margin-bottom:20px;">Hours</div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:14.5px;font-weight:300;color:rgba(245,238,244,.7);">
+            <span>Mon – Tue · 9:30 AM – 7:00 PM</span>
+            <span>Wed · Closed</span>
+            <span>Thu – Fri · 9:30 AM – 7:00 PM</span>
+            <span>Sat · 10:00 AM – 6:00 PM</span>
+            <span>Sun · 11:00 AM – 5:00 PM</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:10px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#D8B473;margin-bottom:20px;">Follow</div>
+          <div style="display:flex;gap:12px;margin-bottom:26px;">
+            <a href="https://www.instagram.com/auranails0315" target="_blank" rel="noopener" aria-label="Instagram" style="display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;border:1px solid rgba(216,180,115,.35);color:#F2EAF2;transition:transform .4s ease,border-color .4s ease,background .4s ease,color .4s ease;" style-hover="transform:translateY(-4px);border-color:#FF9CC2;background:rgba(255,156,194,.16);color:#FFFDFA;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61574814882789" target="_blank" rel="noopener" aria-label="Facebook" style="display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;border:1px solid rgba(216,180,115,.35);color:#F2EAF2;transition:transform .4s ease,border-color .4s ease,background .4s ease,color .4s ease;" style-hover="transform:translateY(-4px);border-color:#A98CFF;background:rgba(169,140,255,.16);color:#FFFDFA;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="https://g.co/kgs/9DEXD3k" target="_blank" rel="noopener" aria-label="Google listing" style="display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;border:1px solid rgba(216,180,115,.35);color:#F2EAF2;transition:transform .4s ease,border-color .4s ease,background .4s ease,color .4s ease;" style-hover="transform:translateY(-4px);border-color:#56E0C4;background:rgba(86,224,196,.16);color:#FFFDFA;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8h5a5 5 0 1 1-5-5"></path><path d="M12 12h5"></path></svg>
+            </a>
+          </div>
+          <a href="https://book.gocheckin.net/v3/nail-salon/aura-nails-18840/choose-service" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:linear-gradient(100deg,#FF9CC2,#A98CFF 52%,#56E0C4);background-size:200% 100%;color:#20142E;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:box-shadow .45s ease,transform .45s ease,background-position .7s ease;" style-hover="box-shadow:0 14px 36px rgba(169,140,255,.4);transform:translateY(-3px);background-position:100% 50%;color:#20142E;">Book Now</a>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:24px 0 clamp(30px,4vw,40px);border-top:1px solid rgba(248,242,234,.08);">
+        <span style="font-size:12.5px;font-weight:300;letter-spacing:.09em;color:rgba(245,238,244,.42);">© 2026 Aura Nails · Glendale, Arizona</span>
+        <span style="font-size:12.5px;font-weight:300;letter-spacing:.09em;color:rgba(245,238,244,.42);">Manicures · Pedicures · Nail Art · Waxing</span>
+      </div>
+    </div>
+  </footer>
+
+  <div style="display:{{ mobileBarDisplay }};position:fixed;left:0;right:0;bottom:0;z-index:100;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(14,9,22,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid rgba(216,180,115,.22);">
+    <div style="display:flex;gap:10px;align-items:center;">
+      <a href="tel:+14802573419" aria-label="Call Aura Nails" style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:999px;border:1px solid rgba(216,180,115,.45);color:#F2EAF2;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      </a>
+      <a href="https://book.gocheckin.net/v3/nail-salon/aura-nails-18840/choose-service" target="_blank" rel="noopener" style="flex:1;height:52px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:linear-gradient(100deg,#FF9CC2,#A98CFF 52%,#56E0C4);color:#20142E;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;">Book Now</a>
+    </div>
+  </div>
+
+  <sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:rgba(10,6,16,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:fadeUp .3s ease both;cursor:zoom-out;">
+      <img src="{{ lightboxSrc }}" alt="{{ lightboxAlt }}" style="max-width:min(100%,860px);max-height:82vh;object-fit:contain;border-radius:20px;border:1px solid rgba(216,180,115,.4);box-shadow:0 40px 100px rgba(0,0,0,.6);">
+      <button type="button" onClick="{{ closeLightbox }}" aria-label="Close" style="position:absolute;top:clamp(16px,3vw,32px);right:clamp(16px,3vw,32px);width:50px;height:50px;border-radius:999px;border:1px solid rgba(216,180,115,.45);background:rgba(248,242,234,.06);color:#F8F2EA;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s ease,border-color .3s ease;" style-hover="background:rgba(216,180,115,.2);border-color:#D8B473;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+      <button type="button" onClick="{{ prevImage }}" aria-label="Previous" style="position:absolute;left:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:999px;border:1px solid rgba(216,180,115,.35);background:rgba(248,242,234,.06);color:#F8F2EA;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s ease;" style-hover="background:rgba(216,180,115,.2);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+      </button>
+      <button type="button" onClick="{{ nextImage }}" aria-label="Next" style="position:absolute;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:999px;border:1px solid rgba(216,180,115,.35);background:rgba(248,242,234,.06);color:#F8F2EA;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s ease;" style-hover="background:rgba(216,180,115,.2);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+      </button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showLaunchNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;auroraMotion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;flowing&quot;,&quot;calm&quot;,&quot;still&quot;],&quot;default&quot;:&quot;flowing&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;showMobileBookBar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Mobile&quot;}}">
+const GALLERY = [
+  { src: 'uploads/Images/1787871113944_image.png', alt: 'Red and gold jeweled nail art' },
+  { src: 'uploads/Images/1787871126185_image.png', alt: 'Brown floral long square nails' },
+  { src: 'uploads/Images/1787871158239_image.png', alt: 'Pink French tip coffin nails with flowers' },
+  { src: 'uploads/Images/1787871133454_image.png', alt: 'Cobalt blue and gold stiletto nails' },
+  { src: 'uploads/Images/1787871140720_image.png', alt: 'Red glitter French almond nails' },
+  { src: 'uploads/Images/1787871179500_image.png', alt: 'Gold chrome and pearl almond nails' },
+  { src: 'uploads/Images/1787871171025_image.png', alt: 'Short milky nails with gold accents' },
+  { src: 'uploads/Images/1787871221327_image.png', alt: 'Metallic blue chrome stiletto nails' }
+];
+
+// [open, close] in minutes from midnight; null = closed. Index 0 = Sunday.
+const HOURS = [[660, 1020], [570, 1140], [570, 1140], null, [570, 1140], [570, 1140], [600, 1080]];
+
+class Component extends DCLogic {
+  state = { narrow: false, menuOpen: false, scrollPct: '0%', lightbox: -1 };
+
+  componentDidMount() {
+    this._onResize = () => {
+      const narrow = window.innerWidth < 900;
+      if (narrow !== this.state.narrow) this.setState({ narrow, menuOpen: false });
+    };
+    this._onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+      this.setState({ scrollPct: pct.toFixed(2) + '%' });
+    };
+    this._onKey = (e) => {
+      if (this.state.lightbox < 0) return;
+      if (e.key === 'Escape') this.setState({ lightbox: -1 });
+      if (e.key === 'ArrowRight') this.step(1);
+      if (e.key === 'ArrowLeft') this.step(-1);
+    };
+    window.addEventListener('resize', this._onResize);
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('keydown', this._onKey);
+    this._onResize();
+    this._onScroll();
+    this._seen = new WeakSet();
+    this.reveal();
+  }
+
+  componentDidUpdate() { this.reveal(); }
+
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('keydown', this._onKey);
+    if (this._io) this._io.disconnect();
+    if (this._mo) this._mo.disconnect();
+  }
+
+  reveal() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!this._io) {
+      this._io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          en.target.style.transition = 'opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)';
+          en.target.style.opacity = '1';
+          en.target.style.transform = 'none';
+          this._io.unobserve(en.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    }
+    document.querySelectorAll('[data-reveal]').forEach((el, i) => {
+      if (this._seen.has(el)) return;
+      this._seen.add(el);
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92) return; // already on screen: leave visible
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(26px)';
+      el.style.transitionDelay = (i % 3) * 90 + 'ms';
+      this._io.observe(el);
+    });
+    if (!this._mo) {
+      this._mo = new MutationObserver(() => {
+        clearTimeout(this._moT);
+        this._moT = setTimeout(() => this.reveal(), 120);
+      });
+      this._mo.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  step(dir) {
+    const n = GALLERY.length;
+    this.setState((s) => ({ lightbox: (s.lightbox + dir + n) % n }));
+  }
+
+  openStatus() {
+    const now = new Date();
+    const span = HOURS[now.getDay()];
+    if (!span) return { text: 'Closed today', dot: '#B0688C' };
+    const mins = now.getHours() * 60 + now.getMinutes();
+    if (mins >= span[0] && mins < span[1]) return { text: 'Open now', dot: '#3FBF9B' };
+    return { text: mins < span[0] ? 'Opens later today' : 'Closed for today', dot: '#B0688C' };
+  }
+
+  renderVals() {
+    const narrow = this.state.narrow;
+    const motion = this.props.auroraMotion ?? 'flowing';
+    const paused = motion === 'still';
+    const i = this.state.lightbox;
+    const status = this.openStatus();
+    return {
+      scrollPct: this.state.scrollPct,
+      desktopNavDisplay: narrow ? 'none' : 'flex',
+      burgerDisplay: narrow ? 'inline-flex' : 'none',
+      mobileBarDisplay: narrow && (this.props.showMobileBookBar ?? true) ? 'block' : 'none',
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      auroraDur: paused ? '30s' : (motion === 'calm' ? '46s' : '26s'),
+      auroraDurSlow: paused ? '46s' : (motion === 'calm' ? '68s' : '38s'),
+      auroraPlay: paused ? 'paused' : 'running',
+      showLaunchNotes: this.props.showLaunchNotes ?? true,
+      openStatus: status.text,
+      statusDot: status.dot,
+      lightboxOpen: i >= 0,
+      lightboxSrc: i >= 0 ? GALLERY[i].src : '',
+      lightboxAlt: i >= 0 ? GALLERY[i].alt : '',
+      onGalleryClick: (e) => {
+        const btn = e.target.closest('[data-i]');
+        if (btn) this.setState({ lightbox: Number(btn.dataset.i) });
+      },
+      closeLightbox: (e) => { if (e) e.stopPropagation(); this.setState({ lightbox: -1 }); },
+      prevImage: (e) => { e.stopPropagation(); this.step(-1); },
+      nextImage: (e) => { e.stopPropagation(); this.step(1); }
+    };
+  }
+}
+</script>
+</body>
+</html>
